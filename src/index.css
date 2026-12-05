@@ -15,6 +15,7 @@
   --line: rgba(0, 0, 0, 0.09);
   --crosshair: rgba(0, 0, 0, 0.35);
   --accent: #cdbdff;
+  --accent-text: #5b3fd6;
   --surface: #ffffff;
 }
 
@@ -26,6 +27,7 @@
   --line: rgba(255, 255, 255, 0.09);
   --crosshair: rgba(255, 255, 255, 0.35);
   --accent: #cdbdff;
+  --accent-text: #cdbdff;
   --surface: #0e0e13;
 }
 

@@ -7,6 +7,8 @@ import BlueprintSection from "../components/ui/BlueprintSection";
 import SectionHeader from "../components/ui/SectionHeader";
 import Footer from "../components/Footer";
 import { cachedFetch, getCachedData, CACHE_TTL } from "../utils/cache";
+import { calculateReadingTime, formatBlogDate, getBlogExcerpt } from "../utils/blog";
+import { mergeBlogLists, LOCAL_BLOG_REGISTRY } from "../data/blogRegistry";
 
 const BlogSkeleton = () => (
   <div className="flex flex-col bg-[var(--surface)] border border-[var(--line)] w-full animate-pulse h-full">
@@ -25,10 +27,11 @@ const BlogSkeleton = () => (
 const Blogs = () => {
   const [blogs, setBlogs] = useState(() => {
     const cached = getCachedData("firestore_blogs");
-    return cached && cached.data ? cached.data : [];
+    return cached && cached.data ? mergeBlogLists(cached.data) : Object.values(LOCAL_BLOG_REGISTRY);
   });
   const [loading, setLoading] = useState(() => {
     const cached = getCachedData("firestore_blogs");
+    if (Object.keys(LOCAL_BLOG_REGISTRY).length > 0) return false;
     return !cached || !cached.data || cached.data.length === 0;
   });
   const [error, setError] = useState(null);
@@ -88,13 +91,16 @@ const Blogs = () => {
         retryCount > 0
       );
 
-      setBlogs(blogsData);
+      setBlogs(mergeBlogLists(blogsData));
       setLoading(false);
     } catch (firebaseErr) {
       console.error("Firebase fetch failed: ", firebaseErr);
       if (blogs.length === 0) {
-        setBlogs([]);
-        setError("Unable to connect to Blog Database.");
+        const fallback = Object.values(LOCAL_BLOG_REGISTRY);
+        setBlogs(fallback);
+        if (fallback.length === 0) {
+          setError("Unable to connect to Blog Database.");
+        }
       }
       setLoading(false);
     }
@@ -182,23 +188,25 @@ const Blogs = () => {
           {!loading && !error && blogs.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
               {blogs.map((blog) => {
-                const rawSnippet = (blog.introduction || blog.content || blog.description || "")
-                  .replace(/^[#\s*`_~>-]+/gm, "")
-                  .replace(/\n+/g, " ")
-                  .trim();
-                const description = rawSnippet.length > 120
-                  ? rawSnippet.substring(0, 120) + "..."
-                  : rawSnippet;
+                const description = getBlogExcerpt(blog, 130);
+                const contentForTime = (blog.content && blog.content.trim()) || blog.introduction || "";
+                const readMins = calculateReadingTime(contentForTime);
+                const pubDate = formatBlogDate(blog.createdAt);
+                const metaLine = [pubDate, `${readMins} min read`].filter(Boolean).join(" · ");
 
-                const tags = (blog.category && blog.category.trim())
-                  ? [blog.category.trim()]
-                  : (Array.isArray(blog.techStack) ? blog.techStack.filter(Boolean).slice(0, 2) : []);
+                const tags = Array.isArray(blog.tags)
+                  ? blog.tags.filter(Boolean).slice(0, 3)
+                  : Array.isArray(blog.techStack)
+                  ? blog.techStack.filter(Boolean).slice(0, 3)
+                  : [];
 
                 return (
                   <Cards
                     key={blog.id}
                     title={blog.title}
                     description={description}
+                    categoryBadge={blog.category?.trim() || undefined}
+                    metaLine={metaLine}
                     techStack={tags}
                     image={blog.thumbnailUrl || ""}
                     to={`/blogs/${blog.id}`}

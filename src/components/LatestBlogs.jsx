@@ -1,23 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../firebase.config";
 import Cards from "./Cards";
 import BlueprintSection from "./ui/BlueprintSection";
 import SectionHeader from "./ui/SectionHeader";
 import { playClickSound, playPopSound } from "../utils/sound";
 import { cachedFetch, getCachedData, CACHE_TTL } from "../utils/cache";
+import { calculateReadingTime, formatBlogDate, getBlogExcerpt } from "../utils/blog";
+import { mergeBlogLists, LOCAL_BLOG_REGISTRY } from "../data/blogRegistry";
 
 const LatestBlogs = () => {
   const [blogs, setBlogs] = useState(() => {
     const cached = getCachedData("firestore_blogs");
-    return cached && cached.data ? cached.data.slice(0, 3) : [];
+    const list = cached && cached.data ? mergeBlogLists(cached.data) : Object.values(LOCAL_BLOG_REGISTRY);
+    return list.slice(0, 3);
   });
   const [totalCount, setTotalCount] = useState(() => {
     const cached = getCachedData("firestore_blogs");
-    return cached && cached.data ? cached.data.length : 0;
+    const list = cached && cached.data ? mergeBlogLists(cached.data) : Object.values(LOCAL_BLOG_REGISTRY);
+    return list.length;
   });
   const [loading, setLoading] = useState(() => {
+    if (Object.keys(LOCAL_BLOG_REGISTRY).length > 0) return false;
     const cached = getCachedData("firestore_blogs");
     return !cached || !cached.data || cached.data.length === 0;
   });
@@ -66,11 +71,14 @@ const LatestBlogs = () => {
           CACHE_TTL.FIRESTORE
         );
 
-        setTotalCount(blogsData.length);
-        setBlogs(blogsData.slice(0, 3));
+        const merged = mergeBlogLists(blogsData);
+        setTotalCount(merged.length);
+        setBlogs(merged.slice(0, 3));
       } catch (err) {
         console.error("Error fetching latest blogs: ", err);
-        setBlogs([]);
+        const fallback = Object.values(LOCAL_BLOG_REGISTRY);
+        setTotalCount(fallback.length);
+        setBlogs(fallback.slice(0, 3));
       } finally {
         setLoading(false);
       }
@@ -118,25 +126,25 @@ const LatestBlogs = () => {
             {/* Grid of Latest Blog Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {blogs.map((blog) => {
-                const rawSnippet = (blog.introduction || blog.content || blog.description || "")
-                  .replace(/^[#\s*`_~>-]+/gm, "")
-                  .replace(/\n+/g, " ")
-                  .trim();
-                const description =
-                  rawSnippet.length > 120 ? rawSnippet.substring(0, 120) + "..." : rawSnippet;
+                const description = getBlogExcerpt(blog, 120);
+                const contentForTime = (blog.content && blog.content.trim()) || blog.introduction || "";
+                const readMins = calculateReadingTime(contentForTime);
+                const pubDate = formatBlogDate(blog.createdAt);
+                const metaLine = [pubDate, `${readMins} min read`].filter(Boolean).join(" · ");
 
-                const tags =
-                  blog.category && blog.category.trim()
-                    ? [blog.category.trim()]
-                    : Array.isArray(blog.techStack)
-                    ? blog.techStack.filter(Boolean).slice(0, 2)
-                    : [];
+                const tags = Array.isArray(blog.tags)
+                  ? blog.tags.filter(Boolean).slice(0, 3)
+                  : Array.isArray(blog.techStack)
+                  ? blog.techStack.filter(Boolean).slice(0, 3)
+                  : [];
 
                 return (
                   <Cards
                     key={blog.id}
                     title={blog.title}
                     description={description}
+                    categoryBadge={blog.category?.trim() || undefined}
+                    metaLine={metaLine}
                     techStack={tags}
                     image={blog.thumbnailUrl || ""}
                     to={`/blogs/${blog.id}`}

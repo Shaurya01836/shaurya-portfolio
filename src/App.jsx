@@ -84,8 +84,8 @@ function AnimatedRoutes({ darkMode, toggleTheme }) {
   return (
     <ReactLenis root>
       <div className="bg-[var(--bg-primary)] dark:bg-[#07070A] text-gray-900 dark:text-[#F4F4F5] min-h-screen transition-colors duration-200 flex flex-col relative selection:bg-[#CDBDFF]/25 selection:text-black dark:selection:text-[#CDBDFF] overflow-x-clip">
-        {/* Subtle, thin top scroll progress indicator */}
-        <MagneticScrollIndicator />
+        {/* Subtle, thin top scroll progress indicator (suppressed on article pages which use article-scoped ReadingProgressBar) */}
+        {!/^\/blogs\/[^/]+/.test(location.pathname) && <MagneticScrollIndicator />}
 
         {/* Top Navbar */}
         <Navbar

@@ -15,6 +15,8 @@ function Cards({
   onClick,
   ariaLabel,
   metricStrip,
+  metaLine,
+  categoryBadge,
 }) {
   const CardBody = () => (
     <>
@@ -46,6 +48,17 @@ function Cards({
 
       {/* Content Container */}
       <div className="flex flex-col flex-grow p-5 sm:p-6 gap-3 text-left">
+        {(metaLine || categoryBadge) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 font-tech text-[10px] uppercase tracking-wider text-gray-500 dark:text-[#71717A]">
+            {categoryBadge && (
+              <span className="px-1.5 py-0.5 border border-[var(--line)] bg-black/[0.02] dark:bg-white/[0.02] text-gray-700 dark:text-gray-300">
+                {categoryBadge}
+              </span>
+            )}
+            {metaLine && <span className="ml-auto">{metaLine}</span>}
+          </div>
+        )}
+
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-[#F4F4F5] group-hover:text-black dark:group-hover:text-white transition-colors line-clamp-1">
             {title}
@@ -161,6 +174,8 @@ Cards.propTypes = {
     left: PropTypes.node.isRequired,
     right: PropTypes.node,
   }),
+  metaLine: PropTypes.string,
+  categoryBadge: PropTypes.string,
 };
 
 export default Cards;

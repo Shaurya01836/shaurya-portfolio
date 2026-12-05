@@ -10,11 +10,11 @@
     <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
     
     <item>
-      <title>Building High-Throughput Real-Time Bidding Engines: Lessons from 2.4M Requests</title>
-      <link>https://www.ershaurya.dev/blogs</link>
-      <guid isPermaLink="false">crickauction-scalability-2026</guid>
-      <description>Architectural breakdown of CrickAuction: concurrent WebSocket synchronization, distributed in-memory state with Redis, and mitigating stampede traffic during live IPL matches.</description>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <title>From an Instagram Reel to 500K+ Monthly Visits: The Crick Auction Story</title>
+      <link>https://www.ershaurya.dev/blogs/my-own-ipl-auction-simulator</link>
+      <guid isPermaLink="false">my-own-ipl-auction-simulator</guid>
+      <description>A personal journey of building, breaking, scaling, and improving a real-time multiplayer cricket auction simulator.</description>
+      <pubDate>Wed, 11 Nov 2026 17:43:13 GMT</pubDate>
       <dc:creator>Shaurya Upadhyay</dc:creator>
     </item>
 
