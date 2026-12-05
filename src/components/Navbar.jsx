@@ -151,14 +151,14 @@ const Navbar = ({ toggleTheme, isDarkMode, isDevMode = false, toggleDevMode }) =
             }}
             title={isDevMode ? "Turn off Figma Dev Mode (Esc)" : "Turn on Figma Dev Mode (Alt+D)"}
             aria-label="Toggle Figma Dev Mode Measure Inspector"
-            className={`px-3 sm:px-3.5 flex items-center gap-1.5 border-r border-[var(--line)] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#CDBDFF] ${
+            className={`hidden md:flex px-3.5 items-center gap-1.5 border-r border-[var(--line)] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#CDBDFF] ${
               isDevMode
                 ? "text-black dark:text-white bg-[#CDBDFF]/25 font-semibold"
                 : "text-gray-500 dark:text-[#71717A] hover:text-black dark:hover:text-[#CDBDFF] hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
             }`}
           >
             <CodeIcon width={15} height={15} aria-hidden />
-            <span className="font-tech text-[10px] tracking-wider uppercase hidden md:inline-block">
+            <span className="font-tech text-[10px] tracking-wider uppercase">
               {isDevMode ? "DEV ON" : "DEV"}
             </span>
           </button>

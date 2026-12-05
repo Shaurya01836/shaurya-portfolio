@@ -1,0 +1,27 @@
+.auction-promo {
+  background-color: #0b0b0d;
+  background-image: radial-gradient(ellipse at top left, #35645020, transparent 60%);
+  border-bottom: 1px solid #29292d;
+}
+
+.auction-ball {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(48deg, transparent 44%, #ffe7dc 45% 50%, transparent 51%),
+    radial-gradient(circle at 32% 25%, #ff7764, #ba262b 56%, #64131b);
+}
+
+.auction-jersey {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(2rem, 4vw, 2.6rem);
+  aspect-ratio: 0.92;
+  clip-path: polygon(24% 4%, 37% 0, 43% 8%, 57% 8%, 63% 0, 76% 4%, 100% 24%, 88% 42%, 78% 36%, 78% 100%, 22% 100%, 22% 36%, 12% 42%, 0 24%);
+  background: linear-gradient(150deg, #ffad54 0 19%, transparent 20%),
+    repeating-linear-gradient(110deg, transparent 0 7px, #ffffff0d 8px 9px),
+    linear-gradient(125deg, #3687ed, #174caa 65%, #0b3278);
+  color: #ffdc9e;
+  font: 800 1rem/1 ui-monospace, monospace;
+}

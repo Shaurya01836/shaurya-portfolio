@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { FileIcon, GithubIcon } from "./icons";
 import { collection, getDocs, limit, query } from "firebase/firestore";
 import { db } from "../firebase.config";
-import { NameSelectionDoodle } from "./Doodles";
+import { NameUnderline } from "./Doodles";
 import StatusStrip from "./ui/StatusStrip";
+import AuctionPromo from "./ui/AuctionPromo";
 import HatchBand from "./ui/HatchBand";
 import BlueprintSection from "./ui/BlueprintSection";
 import GlassBubble from "./ui/GlassBubble";
@@ -57,12 +58,13 @@ const Hero = () => {
         noTopBorder={true}
         innerClassName="flex flex-col"
       >
+        <AuctionPromo />
         {/* 1. Profile Identity Bar (DP + Identity Info + Actions) */}
-        <div className="p-4 sm:p-8 md:p-10 border-b border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+        <div className="px-4 pt-6 sm:px-8 sm:pt-8 md:px-10 md:pt-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div className="flex flex-row items-center gap-3.5 sm:gap-6 min-w-0">
             {/* Square Avatar with Rounded Corners & Interactive Liquid Glass Lens on Hover */}
             <div
-              className="shrink-0 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-xl sm:rounded-2xl border-2 border-[var(--line)] bg-[var(--surface)] shadow-lg relative overflow-hidden group select-none"
+              className="shrink-0 size-16 sm:size-20 rounded-xl sm:rounded-2xl border-2 border-[var(--line)] bg-[var(--surface)] shadow-lg relative overflow-hidden group select-none"
               title="Hover to inspect with Bencho Liquid Glass Lens"
             >
               {/* Static Profile Image (Base) */}
@@ -92,10 +94,10 @@ const Hero = () => {
             <div className="flex flex-col items-start gap-0.5 sm:gap-1 min-w-0 flex-1">
               {/* Name with Doodle */}
               <div className="relative inline-block my-0.5">
-                <NameSelectionDoodle />
                 <h1 className="relative z-10 text-xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900 dark:text-[#F4F4F5] px-1 py-0.5 whitespace-nowrap">
                   Shaurya Upadhyay
                 </h1>
+                <NameUnderline />
               </div>
 
               <div className="flex flex-col mt-2 sm:mt-0 gap-0.5">
@@ -134,11 +136,11 @@ const Hero = () => {
         </div>
 
         {/* 2. Core Statement & Specialization */}
-        <div className="p-6 sm:p-8 md:p-10 flex flex-col gap-6 text-left">
+        <div className="px-4 py-6 sm:px-8 md:px-10 flex flex-col gap-6 text-left">
           <div className="flex flex-col gap-3 max-w-3xl">
-            <span className="font-tech text-[10px] tracking-widest text-[#CDBDFF] uppercase font-semibold">
-              [About Me]
-            </span>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-gray-950 dark:text-white">
+              I build real-time auction software.
+            </h2>
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
               Creator of{" "}
               <a
