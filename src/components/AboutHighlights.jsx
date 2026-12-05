@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../firebase.config";
-import { AwardMedalIcon, MultipleCrossCancelIcon } from "./icons";
+import {
+  AwardMedalIcon,
+  MultipleCrossCancelIcon,
+  ExternalLinkSquareIcon,
+  GithubIcon,
+} from "./icons";
 import { motion, AnimatePresence } from "framer-motion";
 import BlueprintSection from "./ui/BlueprintSection";
 import SectionHeader from "./ui/SectionHeader";
@@ -91,7 +96,7 @@ const AboutHighlights = () => {
           <div className="px-6 py-3 border-b border-[var(--line)] font-tech text-[10px] tracking-wider uppercase text-gray-500 dark:text-[#71717A]">
             Certifications &amp; Awards
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-[var(--line)]">
             {achievements.map((item, idx) => (
               <div
                 key={item.id || idx}
@@ -99,7 +104,7 @@ const AboutHighlights = () => {
                   playPopSound();
                   setSelectedItem(item);
                 }}
-                className="p-5 border-b sm:border-b-0 border-r border-[var(--line)] last:border-r-0 bg-[var(--surface)] hover:bg-black/[0.015] dark:hover:bg-white/[0.015] cursor-pointer transition-colors flex items-start gap-3"
+                className="p-5 bg-[var(--surface)] hover:bg-black/[0.015] dark:hover:bg-white/[0.015] cursor-pointer transition-colors flex items-start gap-3"
               >
                 <div className="w-8 h-8 shrink-0 border border-[var(--line)] flex items-center justify-center text-gray-500">
                   <AwardMedalIcon width={16} height={16} aria-hidden />
@@ -108,9 +113,9 @@ const AboutHighlights = () => {
                   <h4 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-[#F4F4F5] truncate">
                     {item.title}
                   </h4>
-                  <div className="flex items-center gap-2 font-tech text-[11px] text-gray-500 dark:text-[#71717A]">
-                    <span>{item.issuer || "Certificate"}</span>
-                    {item.year && <span>· {item.year}</span>}
+                  <div className="flex items-center gap-2 font-tech text-[11px] text-gray-500 dark:text-[#71717A] truncate">
+                    <span className="truncate">{item.issuer || item.event || "Award"}</span>
+                    {item.year && <span className="shrink-0">· {item.year}</span>}
                   </div>
                 </div>
               </div>
@@ -161,20 +166,67 @@ const AboutHighlights = () => {
                 </button>
               </div>
 
-              {selectedItem.image && (
+              {(selectedItem.image || selectedItem.imageUrl) && (
                 <div className="w-full h-64 sm:h-72 overflow-hidden border border-[var(--line)] bg-black/[0.04]">
                   <img
-                    src={selectedItem.image}
+                    src={selectedItem.image || selectedItem.imageUrl}
                     alt={selectedItem.title}
                     className="w-full h-full object-cover"
                   />
                 </div>
               )}
 
+              {(selectedItem.event || selectedItem.prize || selectedItem.year) && (
+                <div className="flex flex-wrap items-center gap-2 font-tech text-[11px] text-gray-600 dark:text-gray-300">
+                  {selectedItem.event && (
+                    <span className="px-2 py-0.5 border border-[var(--line)] bg-black/[0.02] dark:bg-white/[0.02]">
+                      {selectedItem.event}
+                    </span>
+                  )}
+                  {selectedItem.prize && (
+                    <span className="px-2 py-0.5 border border-[#CDBDFF]/40 bg-[#CDBDFF]/10 text-gray-900 dark:text-[#CDBDFF]">
+                      {selectedItem.prize}
+                    </span>
+                  )}
+                  {selectedItem.year && (
+                    <span className="px-2 py-0.5 border border-[var(--line)] text-gray-500 dark:text-[#71717A]">
+                      {selectedItem.year}
+                    </span>
+                  )}
+                </div>
+              )}
+
               {selectedItem.description && (
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-normal whitespace-pre-line">
                   {selectedItem.description}
                 </p>
+              )}
+
+              {(selectedItem.githubUrl || selectedItem.liveUrl) && (
+                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--line)]">
+                  {selectedItem.githubUrl && (
+                    <a
+                      href={selectedItem.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border border-[var(--line)] px-3 py-1.5 font-tech text-xs uppercase tracking-wider text-gray-700 dark:text-gray-200 hover:border-gray-400"
+                    >
+                      <GithubIcon width={14} height={14} aria-hidden />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                  {selectedItem.liveUrl && (
+                    <a
+                      href={selectedItem.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-[#CDBDFF] hover:bg-[#b8a2ff] text-black px-3 py-1.5 font-tech text-xs font-semibold uppercase tracking-wider"
+                    >
+                      <ExternalLinkSquareIcon width={14} height={14} aria-hidden />
+                      <span>Website</span>
+                    </a>
+                  )}
+                </div>
               )}
             </motion.div>
           </div>

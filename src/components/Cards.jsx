@@ -47,20 +47,19 @@ function Cards({
       )}
 
       {/* Content Container */}
-      <div className="flex flex-col flex-grow p-5 sm:p-6 gap-3 text-left">
-        {(metaLine || categoryBadge) && (
-          <div className="flex flex-wrap items-center justify-between gap-2 font-tech text-[10px] uppercase tracking-wider text-gray-500 dark:text-[#71717A]">
-            {categoryBadge && (
-              <span className="px-1.5 py-0.5 border border-[var(--line)] bg-black/[0.02] dark:bg-white/[0.02] text-gray-700 dark:text-gray-300">
-                {categoryBadge}
-              </span>
-            )}
-            {metaLine && <span className="ml-auto">{metaLine}</span>}
+      <div className="flex flex-col flex-grow p-5 sm:p-6 gap-2.5 text-left">
+        {metaLine && (
+          <div className="font-tech text-[10px] uppercase tracking-wider text-gray-500 dark:text-[#71717A] truncate">
+            {metaLine}
           </div>
         )}
 
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-[#F4F4F5] group-hover:text-black dark:group-hover:text-white transition-colors line-clamp-1">
+          <h3
+            className={`text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-[#F4F4F5] group-hover:text-black dark:group-hover:text-white transition-colors ${
+              metaLine ? "line-clamp-2 leading-snug" : "line-clamp-1"
+            }`}
+          >
             {title}
           </h3>
 
@@ -103,11 +102,16 @@ function Cards({
         )}
 
         {/* Square Tech Chips with 1px border (only non-empty tags) */}
-        {techStack && techStack.filter((t) => t && String(t).trim().length > 0).length > 0 && (
+        {(categoryBadge || (techStack && techStack.filter((t) => t && String(t).trim().length > 0).length > 0)) && (
           <div className="flex flex-wrap gap-1.5 pt-2 mt-auto">
+            {categoryBadge && (
+              <span className="font-tech text-[10px] px-2 py-0.5 rounded-none bg-[#CDBDFF]/10 text-gray-900 dark:text-[#CDBDFF] border border-[#CDBDFF]/30 uppercase tracking-wider">
+                {categoryBadge}
+              </span>
+            )}
             {techStack
               .filter((t) => t && String(t).trim().length > 0)
-              .slice(0, 4)
+              .slice(0, categoryBadge ? 2 : 4)
               .map((tech, i) => (
                 <span
                   key={i}

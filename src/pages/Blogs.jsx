@@ -195,9 +195,9 @@ const Blogs = () => {
                 const metaLine = [pubDate, `${readMins} min read`].filter(Boolean).join(" · ");
 
                 const tags = Array.isArray(blog.tags)
-                  ? blog.tags.filter(Boolean).slice(0, 3)
+                  ? blog.tags.filter(Boolean).slice(0, 2)
                   : Array.isArray(blog.techStack)
-                  ? blog.techStack.filter(Boolean).slice(0, 3)
+                  ? blog.techStack.filter(Boolean).slice(0, 2)
                   : [];
 
                 return (
