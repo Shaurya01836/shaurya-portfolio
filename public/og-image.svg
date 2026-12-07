@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#07070A" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+
+  <!-- Blueprint Frame -->
+  <rect x="64" y="56" width="1072" height="518" fill="#0E0E13" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+  <!-- Corner Crosshairs -->
+  <g stroke="rgba(255,255,255,0.4)" stroke-width="1.2">
+    <line x1="58" y1="56" x2="70" y2="56" />
+    <line x1="64" y1="50" x2="64" y2="62" />
+    <line x1="1130" y1="56" x2="1142" y2="56" />
+    <line x1="1136" y1="50" x2="1136" y2="62" />
+    <line x1="58" y1="574" x2="70" y2="574" />
+    <line x1="64" y1="568" x2="64" y2="580" />
+    <line x1="1130" y1="574" x2="1142" y2="574" />
+    <line x1="1136" y1="568" x2="1136" y2="580" />
+  </g>
+
+  <!-- Top Bar -->
+  <line x1="64" y1="120" x2="1136" y2="120" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+  <circle cx="104" cy="88" r="4" fill="#CDBDFF" />
+  <text x="120" y="93" font-family="JetBrains Mono, Consolas, monospace" font-size="14" letter-spacing="2.5" fill="#CDBDFF" font-weight="600">
+    ERSHAURYA.DEV // PORTFOLIO
+  </text>
+  <text x="1096" y="93" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#71717A">
+    JAIPUR, INDIA
+  </text>
+
+  <!-- Main Content -->
+  <text x="104" y="248" font-family="Hanken Grotesk, system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#F4F4F5">
+    Shaurya Upadhyay
+  </text>
+  <text x="104" y="308" font-family="Hanken Grotesk, system-ui, -apple-system, sans-serif" font-size="28" font-weight="400" fill="#A1A1AA">
+    Software Engineer &amp; Full Stack Developer
+  </text>
+
+  <!-- Accent Rule -->
+  <rect x="104" y="352" width="72" height="3" fill="#CDBDFF" />
+
+  <!-- Bottom Tech / Highlight Strip -->
+  <line x1="64" y1="472" x2="1136" y2="472" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="13" letter-spacing="1.2">
+    <rect x="104" y="502" width="110" height="36" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" />
+    <text x="159" y="525" text-anchor="middle" fill="#D4D4D8">REACT.JS</text>
+
+    <rect x="228" y="502" width="142" height="36" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" />
+    <text x="299" y="525" text-anchor="middle" fill="#D4D4D8">JAVA / SPRING</text>
+
+    <rect x="384" y="502" width="186" height="36" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" />
+    <text x="477" y="525" text-anchor="middle" fill="#D4D4D8">REAL-TIME SYSTEMS</text>
+
+    <rect x="820" y="502" width="276" height="36" fill="rgba(205,189,255,0.12)" stroke="rgba(205,189,255,0.4)" />
+    <text x="958" y="525" text-anchor="middle" fill="#CDBDFF" font-weight="600">CRICKAUCTION · 500K+ VISITS</text>
+  </g>
+</svg>
+
