@@ -18,7 +18,7 @@ import CopyField from "./ui/copy-field";
 import BlueprintSection from "./ui/BlueprintSection";
 import SectionHeader from "./ui/SectionHeader";
 import BlueprintParticles from "./ui/BlueprintParticles";
-import { playCopySuccessChime } from "../utils/sound";
+import { playClickSound, playCopySuccessChime } from "../utils/sound";
 
 const socialChannels = [
   {
@@ -150,7 +150,7 @@ const ContactSection = () => {
 
             <div className="flex flex-wrap items-center gap-3">
               {/* Primary Email Button */}
-              <a
+              <a onClick={playClickSound}
                 href="mailto:shaurya01836@gmail.com"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-none bg-gray-950 dark:bg-[#F4F4F5] text-white dark:text-[#07070A] font-medium text-xs font-tech tracking-wider uppercase transition-colors hover:bg-gray-800 dark:hover:bg-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#CDBDFF]"
               >
@@ -162,7 +162,7 @@ const ContactSection = () => {
               {/* Toggle Contact Form Button: 1px Outlined */}
               <button
                 type="button"
-                onClick={() => setShowForm(!showForm)}
+                onClick={() => { playClickSound(); setShowForm(!showForm); }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-[var(--line)] bg-[var(--surface)] text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.04] text-xs font-tech tracking-wider uppercase transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#CDBDFF]"
               >
                 <span>{showForm ? "HIDE FORM" : "SEND MESSAGE"}</span>
@@ -178,7 +178,7 @@ const ContactSection = () => {
             const Icon = channel.icon;
             const isCopied = copiedChannel === channel.name;
             return (
-              <a
+              <a onClick={playClickSound}
                 key={channel.name}
                 href={channel.href}
                 target={channel.href.startsWith("http") ? "_blank" : undefined}

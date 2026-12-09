@@ -1,3 +1,4 @@
+import { playClickSound } from "../utils/sound";
 import { useEffect, useState, useCallback } from "react";
 import Cards from "../components/Cards";
 import { AlertTriangleIcon, RefreshIcon } from "../components/icons";
@@ -126,6 +127,7 @@ const Blogs = () => {
   }, [loading]);
 
   const handleRetry = () => {
+    playClickSound();
     setRetryCount((prev) => prev + 1);
   };
 

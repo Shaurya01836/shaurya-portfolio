@@ -10,32 +10,28 @@ import { playPaperTapSound, playRustleSound } from "../../utils/sound";
  */
 const DEFAULT_EASTER_EGGS = {
   crickauction: {
-    tag: "BEHIND THE CODE",
-    title: "The 2.4M Hits Weekend",
+    tag: "CRICKAUCTION",
+    title: "We only got through half an auction",
     story:
-      "Built CrickAuction during the IPL season for college friends. A Twitter thread went viral and traffic spiked to 2.4M+ requests in 48 hours. Had to rewrite query batching on the fly at 3 AM to avoid Firestore bottlenecks!",
-    funFact: "Zero server cost thanks to Cloudflare edge caching + Firebase optimization.",
+      "A reel got me and my friends into IPL auctions. After a few rounds on someone else's site, I wanted to build one for us. Halfway through our first auction on mine, we used up Firestore's daily quota. I switched the live bids over to Firebase Realtime Database so we could actually finish a game.",
   },
   year: {
-    tag: "CAREER DEV LOG",
-    title: "From 'Hello World' to Production",
+    tag: "STPI JAIPUR",
+    title: "Our first big project together",
     story:
-      "Every year on this timeline represents breaking things in development and learning to never do it in production. My first real-world bug dropped a database table... in a local Docker container, thankfully!",
-    funFact: "Favorite stack evolutions: Raw Servlets → Spring Boot 3 → Next.js / Edge Workers.",
+      "My internship was the first time my friends and I worked as a team on a big project. We had our disagreements, but what I remember most is the banter while we were building the little things. Those were my favourite bits.",
   },
   solved: {
-    tag: "ALGORITHM LORE",
-    title: "The 3 AM Graph Traversal",
+    tag: "PROBLEM SOLVING",
+    title: "Out comes the pen and paper",
     story:
-      "Started competitive problem solving to build algorithmic intuition. Solved 150+ graph & dynamic programming problems. Now I can't look at a subway transit map without mentally computing Dijkstra's shortest path.",
-    funFact: "Global Top 12% on LeetCode with 1,750+ contest rating.",
+      "When I'm stuck, I dry-run an example on paper and try looking at it another way. If a friend's solved it, the bit I want to hear is how they thought of it. If I'm still stuck after that, I'll ask AI to point out where my reasoning went wrong.",
   },
   credentials: {
-    tag: "HACKATHON WAR STORY",
-    title: "36-Hour Hackathon Clutch",
+    tag: "EDU CHAIN SEMESTER 3 HACKATHON",
+    title: "We took sixth with Cryptify",
     story:
-      "At Smart India Hackathon internal rounds, our backend service crashed 20 minutes before our final demo. We hotfixed an asynchronous event queue with 3 minutes to spare. Won 1st place.",
-    funFact: "Fueled by 4.5 Americanos and pure adrenaline.",
+      "More than 9,000 people took part, and Cryptify made the shortlist of 150 projects. We came sixth and won $4,000 for our work in decentralized finance. Seeing something we built get that kind of recognition is still one of my proudest moments.",
   },
   articles: {
     tag: "WHY I WRITE",
@@ -137,7 +133,7 @@ export const HandwrittenAnnotation = ({
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
+    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
       handleToggleNote(e);
     }
@@ -145,6 +141,8 @@ export const HandwrittenAnnotation = ({
 
   return (
     <div
+      ref={noteRef}
+      aria-expanded={isOpen}
       role="button"
       tabIndex={0}
       onClick={handleToggleNote}
@@ -245,7 +243,6 @@ export const HandwrittenAnnotation = ({
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            ref={noteRef}
             initial={{
               opacity: 0,
               scale: 0.85,

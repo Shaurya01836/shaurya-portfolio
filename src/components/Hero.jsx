@@ -4,7 +4,6 @@ import { collection, getDocs, limit, query } from "firebase/firestore";
 import { db } from "../firebase.config";
 import { NameUnderline } from "./Doodles";
 import StatusStrip from "./ui/StatusStrip";
-import AuctionPromo from "./ui/AuctionPromo";
 import HatchBand from "./ui/HatchBand";
 import BlueprintSection from "./ui/BlueprintSection";
 import GlassBubble from "./ui/GlassBubble";
@@ -58,7 +57,6 @@ const Hero = () => {
         noTopBorder={true}
         innerClassName="flex flex-col"
       >
-        <AuctionPromo />
         {/* 1. Profile Identity Bar (DP + Identity Info + Actions) */}
         <div className="px-4 pt-6 sm:px-8 sm:pt-8 md:px-10 md:pt-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div className="flex flex-row items-center gap-3.5 sm:gap-6 min-w-0">

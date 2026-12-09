@@ -2,6 +2,7 @@
 // Zero external sound asset downloads, 0 KB bundle latency, 100% offline & instantaneous
 
 let audioCtx = null;
+let masterGain = null;
 let isMuted = false;
 let noiseBuffer = null;
 
@@ -18,6 +19,16 @@ const getAudioContext = () => {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (AudioContextClass) {
       audioCtx = new AudioContextClass();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 4; // +12 dB across the UI mix
+      const peakCompressor = audioCtx.createDynamicsCompressor();
+      peakCompressor.threshold.value = -3;
+      peakCompressor.knee.value = 0;
+      peakCompressor.ratio.value = 12;
+      peakCompressor.attack.value = 0.002;
+      peakCompressor.release.value = 0.08;
+      masterGain.connect(peakCompressor);
+      peakCompressor.connect(audioCtx.destination);
     }
   }
   if (audioCtx && audioCtx.state === "suspended") {
@@ -95,7 +106,7 @@ export const playMechTapSound = (volume = 0.08) => {
 
     noise.connect(filter);
     filter.connect(noiseGain);
-    noiseGain.connect(ctx.destination);
+    noiseGain.connect(masterGain);
 
     noise.start(now);
     noise.stop(now + 0.015);
@@ -115,7 +126,7 @@ export const playMechTapSound = (volume = 0.08) => {
   toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
 
   osc.connect(toneGain);
-  toneGain.connect(ctx.destination);
+  toneGain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.04);
@@ -147,15 +158,15 @@ export const playPaperTapSound = () => {
     filter.Q.setValueAtTime(1.5, now);
 
     const noiseGain = ctx.createGain();
-    noiseGain.gain.setValueAtTime(0.065, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+    noiseGain.gain.setValueAtTime(0.19, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
 
     noise.connect(filter);
     filter.connect(noiseGain);
-    noiseGain.connect(ctx.destination);
+    noiseGain.connect(masterGain);
 
     noise.start(now);
-    noise.stop(now + 0.05);
+    noise.stop(now + 0.14);
   } catch (e) {
     void e;
   }
@@ -172,7 +183,7 @@ export const playPaperTapSound = () => {
   thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
 
   osc.connect(thumpGain);
-  thumpGain.connect(ctx.destination);
+  thumpGain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.04);
@@ -195,15 +206,15 @@ export const playRustleSound = () => {
     filter.Q.setValueAtTime(1.2, now);
 
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.045, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
 
     noise.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(masterGain);
 
     noise.start(now);
-    noise.stop(now + 0.07);
+    noise.stop(now + 0.17);
   } catch (e) {
     void e;
   }
@@ -232,7 +243,7 @@ export const playMechToggleSound = (isActivating = false) => {
   gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
 
   osc1.connect(gain1);
-  gain1.connect(ctx.destination);
+  gain1.connect(masterGain);
 
   osc1.start(now);
   osc1.stop(now + 0.015);
@@ -253,7 +264,7 @@ export const playMechToggleSound = (isActivating = false) => {
   gain2.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.045);
 
   osc2.connect(gain2);
-  gain2.connect(ctx.destination);
+  gain2.connect(masterGain);
 
   osc2.start(t2);
   osc2.stop(t2 + 0.05);
@@ -282,7 +293,7 @@ export const playDetentTick = () => {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.018);
@@ -310,7 +321,7 @@ export const playBubblePopSound = () => {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.06);
@@ -338,7 +349,7 @@ export const playCloseSound = () => {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.05);
@@ -372,7 +383,7 @@ export const playMechSuccessChime = () => {
     gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.16);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(masterGain);
 
     osc.start(startTime);
     osc.stop(startTime + 0.18);
@@ -406,7 +417,7 @@ export const playWhiskSound = () => {
 
     noise.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(masterGain);
 
     noise.start(now);
     noise.stop(now + 0.07);
@@ -435,7 +446,7 @@ export const playInspectSnap = () => {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.08);
@@ -461,7 +472,7 @@ export const playDevModeToggleSound = (active = true) => {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.1);
@@ -498,7 +509,7 @@ export const playEmberCrackleSound = () => {
 
     roarNoise.connect(roarFilter);
     roarFilter.connect(roarGain);
-    roarGain.connect(ctx.destination);
+    roarGain.connect(masterGain);
 
     roarNoise.start(now);
     roarNoise.stop(now + 0.085);
@@ -517,7 +528,7 @@ export const playEmberCrackleSound = () => {
 
     sizzleNoise.connect(sizzleFilter);
     sizzleFilter.connect(sizzleGain);
-    sizzleGain.connect(ctx.destination);
+    sizzleGain.connect(masterGain);
 
     sizzleNoise.start(now);
     sizzleNoise.stop(now + 0.065);
@@ -536,7 +547,7 @@ export const playEmberCrackleSound = () => {
       popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
 
       popOsc.connect(popGain);
-      popGain.connect(ctx.destination);
+      popGain.connect(masterGain);
 
       popOsc.start(now);
       popOsc.stop(now + 0.03);
@@ -565,7 +576,7 @@ export const playReformSnapSound = () => {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
 
   osc.start(now);
   osc.stop(now + 0.15);
@@ -583,7 +594,7 @@ export const playReformSnapSound = () => {
     gain2.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
 
     osc2.connect(gain2);
-    gain2.connect(ctx.destination);
+    gain2.connect(masterGain);
 
     osc2.start(start);
     osc2.stop(start + 0.19);

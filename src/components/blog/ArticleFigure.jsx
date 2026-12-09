@@ -1,3 +1,4 @@
+import { playPopSound, playCloseSound } from "../../utils/sound";
 import { useState } from "react";
 import PropTypes from "prop-types";
 import { Maximize2 } from "lucide-react";
@@ -29,7 +30,7 @@ export const ArticleFigure = ({
         <div className="relative group border border-[var(--line)] bg-[var(--surface)] overflow-hidden">
           <button
             type="button"
-            onClick={() => setLightboxOpen(true)}
+            onClick={() => { playPopSound(); setLightboxOpen(true); }}
             aria-label={`Expand image: ${alt || displayCaption || "article screenshot"}`}
             className="block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-1 focus-visible:ring-[#CDBDFF]"
           >
@@ -65,7 +66,7 @@ export const ArticleFigure = ({
         src={src}
         alt={alt}
         caption={displayCaption}
-        onClose={() => setLightboxOpen(false)}
+        onClose={() => { playCloseSound(); setLightboxOpen(false); }}
       />
     </>
   );

@@ -1,3 +1,4 @@
+import { playClickSound } from "../../utils/sound";
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { ChevronDown } from "lucide-react";
@@ -106,6 +107,7 @@ export const TableOfContents = ({ headings = [], variant = "desktop" }) => {
   }
 
   const handleItemClick = (e, id) => {
+    playClickSound();
     e.preventDefault();
     scrollToHeading(id, lenis);
     setActiveId(id);
@@ -122,7 +124,7 @@ export const TableOfContents = ({ headings = [], variant = "desktop" }) => {
       >
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => { playClickSound(); setMobileOpen((prev) => !prev); }}
           aria-expanded={mobileOpen}
           className="w-full flex items-center justify-between px-4 py-3 font-tech text-xs uppercase tracking-wider text-gray-800 dark:text-gray-200 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#CDBDFF]"
         >
