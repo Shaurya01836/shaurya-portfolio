@@ -2,10 +2,17 @@ import { Link } from "react-router-dom";
 import BlueprintSection from "../components/ui/BlueprintSection";
 import SectionHeader from "../components/ui/SectionHeader";
 import Footer from "../components/Footer";
-import { ArrowLeftIcon, FileIcon } from "../components/icons";
+import { ArrowLeftIcon } from "../components/icons";
 import { playClickSound } from "../utils/sound";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const Terms = () => {
+  usePageMeta({
+    title: "Terms of Use | Shaurya Upadhyay (ershaurya.dev)",
+    description:
+      "Terms of use, open-source licensing, and acceptable use guidelines for Shaurya Upadhyay's portfolio at ershaurya.dev.",
+    path: "/legal/terms",
+  });
   return (
     <div className="w-full flex flex-col">
       <BlueprintSection id="terms-of-use" ariaLabel="Terms of Use" noTopBorder={true}>

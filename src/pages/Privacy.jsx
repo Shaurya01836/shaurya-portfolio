@@ -2,10 +2,17 @@ import { Link } from "react-router-dom";
 import BlueprintSection from "../components/ui/BlueprintSection";
 import SectionHeader from "../components/ui/SectionHeader";
 import Footer from "../components/Footer";
-import { ArrowLeftIcon, ShieldCheckIcon, CheckTickCircleIcon } from "../components/icons";
+import { ArrowLeftIcon, CheckTickCircleIcon } from "../components/icons";
 import { playClickSound } from "../utils/sound";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const Privacy = () => {
+  usePageMeta({
+    title: "Privacy Policy | Shaurya Upadhyay (ershaurya.dev)",
+    description:
+      "Privacy policy explaining how data, analytics, and contact submissions are handled, stored, and protected on ershaurya.dev.",
+    path: "/legal/privacy",
+  });
   return (
     <div className="w-full flex flex-col">
       <BlueprintSection id="privacy-policy" ariaLabel="Privacy Policy" noTopBorder={true}>

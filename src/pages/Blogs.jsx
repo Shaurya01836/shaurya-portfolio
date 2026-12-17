@@ -10,6 +10,7 @@ import Footer from "../components/Footer";
 import { cachedFetch, getCachedData, CACHE_TTL } from "../utils/cache";
 import { calculateReadingTime, formatBlogDate, getBlogExcerpt } from "../utils/blog";
 import { mergeBlogLists, LOCAL_BLOG_REGISTRY } from "../data/blogRegistry";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const BlogSkeleton = () => (
   <div className="flex flex-col bg-[var(--surface)] border border-[var(--line)] w-full animate-pulse h-full">
@@ -26,6 +27,12 @@ const BlogSkeleton = () => (
 );
 
 const Blogs = () => {
+  usePageMeta({
+    title: "Engineering Blog & Case Studies | Shaurya Upadhyay",
+    description:
+      "Technical articles, architecture breakdowns, and engineering case studies on React, Cloudflare Durable Objects, Java, and real-time systems by Shaurya Upadhyay.",
+    path: "/blogs",
+  });
   const [blogs, setBlogs] = useState(() => {
     const cached = getCachedData("firestore_blogs");
     return cached && cached.data ? mergeBlogLists(cached.data) : Object.values(LOCAL_BLOG_REGISTRY);
